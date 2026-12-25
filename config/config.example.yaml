@@ -1,0 +1,70 @@
+# Guide complet dans docs/configuration.fr.md. Garder les secrets dans config.yaml.
+application:
+  # Adresse utilisée dans le navigateur, sans chemin.
+  public_url: http://localhost:3010
+authentication:
+  # local, google ou both.
+  mode: local
+  local:
+    # Identifiant du compte local.
+    username: admin
+    # Empreinte Argon2id générée par scripts/configure.py. Jamais le mot de passe en clair.
+    password_hash: ""
+  # Pour google ou both, créer un client OAuth Web et remplir au moins une liste.
+  google:
+    # Identifiant du client Google.
+    client_id: ""
+    # Secret du même client.
+    client_secret: ""
+    # Adresses autorisées, par exemple ["admin@example.org"].
+    allowed_emails: []
+    # Domaines entiers autorisés, sans @.
+    allowed_domains: []
+  session:
+    # Généré à l’installation. Conserver cette valeur pour déchiffrer les réglages web.
+    secret: ""
+    # Durée de session en heures.
+    expiration_hours: 24
+    # Activer sous HTTPS.
+    secure_cookie: false
+# Les réglages enregistrés dans Studio priment sur les champs de connexion.
+hermes:
+  # Activer pour configurer Hermes par YAML.
+  enabled: false
+  # Nom affiché dans Studio.
+  name: Hermes
+  # URL depuis Studio, sans /v1. Exemple local http://hermes:8642
+  agent_url: ""
+  # URL du Dashboard ou du relais. Exemple local http://hermes-dashboard:9120
+  dashboard_url: ""
+  # Valeur de API_SERVER_KEY sur la passerelle.
+  api_key: ""
+  # Valeur de HERMES_DASHBOARD_SESSION_TOKEN sur le Dashboard.
+  dashboard_token: ""
+  # Délai des requêtes en secondes, au moins 1.
+  timeout_seconds: 60
+  # URL de base du service ZIP facultatif.
+  export_url: ""
+  # Secret distinct STUDIO_EXPORT_TOKEN, au moins 32 caractères si export activé.
+  export_token: ""
+  # Synchroniser automatiquement les profils.
+  auto_sync: false
+  # Intervalle en secondes, minimum effectif de 30.
+  sync_interval_seconds: 300
+storage:
+  # Chemin dans le conteneur Studio.
+  results_path: /results
+  # Récupérer les résultats des exécutions terminées.
+  auto_download: true
+  # Limite par fichier en Mio.
+  max_file_size_mb: 100
+  # Limite cumulée par exécution en Mio.
+  max_execution_size_mb: 500
+  # Conservation des fichiers en jours. 0 désactive la purge.
+  retention_days: 0
+history:
+  # Conservation de l’historique en jours. 0 désactive la purge.
+  retention_days: 0
+workflows:
+  # Nombre de lignes de description en aperçu, au moins 1.
+  preview_lines: 3

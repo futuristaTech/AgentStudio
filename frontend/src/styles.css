@@ -1,0 +1,287 @@
+/* Agent Studio — éditeur de workflows.
+   Tokens partagés avec l’interface principale (static/style.css) : garder les deux blocs alignés.
+   tailwind.config.cjs lit les variables --tw-* pour les palettes slate, indigo (accent cyan) et white. */
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  --bg: #0a0d13;
+  --surface: #11161f;
+  --surface-2: #161c27;
+  --surface-3: #1c2431;
+  --surface-glass: rgba(22, 28, 39, 0.78);
+  --line: #252e3d;
+  --line-strong: #344052;
+  --text: #e7ecf4;
+  --text-2: #b4bdcc;
+  --muted: #8b96aa;
+  --accent: #22d3ee;
+  --accent-strong: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --ai: #a78bfa;
+  --ai-soft: rgba(167, 139, 250, 0.13);
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --edge: #56657d;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Palette Tailwind inversée (canaux RVB) */
+  --tw-white: 17 22 31;
+  --tw-slate-50: 24 31 43;
+  --tw-slate-100: 30 38 52;
+  --tw-slate-200: 42 51 67;
+  --tw-slate-300: 58 69 88;
+  --tw-slate-400: 91 103 124;
+  --tw-slate-500: 139 150 170;
+  --tw-slate-600: 172 182 198;
+  --tw-slate-700: 196 204 216;
+  --tw-slate-800: 220 226 234;
+  --tw-slate-900: 236 240 246;
+  --tw-slate-950: 246 248 251;
+  --tw-indigo-50: 12 40 50;
+  --tw-indigo-100: 14 52 64;
+  --tw-indigo-200: 21 94 117;
+  --tw-indigo-300: 14 116 144;
+  --tw-indigo-400: 8 145 178;
+  --tw-indigo-500: 6 182 212;
+  --tw-indigo-600: 34 211 238;
+  --tw-indigo-700: 103 232 249;
+  --tw-indigo-800: 165 243 252;
+  --tw-indigo-900: 207 250 254;
+  --tw-indigo-950: 236 254 255;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-1 rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:border-indigo-300 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-indigo-600 bg-indigo-600 font-semibold text-white hover:border-indigo-700 hover:bg-indigo-700;
+    box-shadow: 0 4px 16px rgba(34, 211, 238, 0.18);
+  }
+  .btn-danger {
+    @apply border-red-600 bg-red-600 text-white hover:border-red-700 hover:bg-red-700;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+  .btn-tool {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded px-2 py-1 text-xs transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600;
+  }
+  .icon-btn {
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+  .edge-btn {
+    @apply inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-sm hover:border-indigo-500 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600;
+  }
+  .input {
+    @apply w-full rounded-md border border-slate-300 bg-slate-50 px-2 py-1.5 text-sm text-slate-900 transition-colors placeholder:text-slate-500 hover:border-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/25 disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500;
+  }
+  .field-label {
+    @apply mb-1 block text-xs font-medium text-slate-700;
+  }
+  .field-hint {
+    @apply mt-1 block text-xs font-normal text-slate-500;
+  }
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white p-4;
+  }
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .fold {
+    @apply rounded-md border border-slate-200;
+  }
+  .fold > summary {
+    @apply cursor-pointer select-none rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600;
+  }
+  /* Surfaces translucides réservées aux éléments flottants sur le canevas. */
+  .glass {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+  /* Éléments liés à l’IA : touche violette. */
+  .ai-accent {
+    color: var(--ai);
+  }
+}
+
+select option,
+select optgroup {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+/* Canevas */
+.studio-canvas .react-flow {
+  --xy-background-color-default: var(--bg);
+  --xy-background-pattern-dots-color-default: #2b3546;
+  --xy-selection-background-color-default: rgba(34, 211, 238, 0.07);
+  --xy-selection-border-default: 1px dashed var(--accent);
+  --xy-minimap-background-color-default: var(--surface);
+  --xy-minimap-mask-background-color-default: rgba(10, 13, 19, 0.62);
+  --xy-minimap-mask-stroke-color-default: var(--accent);
+  --xy-minimap-mask-stroke-width-default: 1;
+  --xy-edge-stroke-default: var(--edge);
+  --xy-edge-stroke-selected-default: var(--accent);
+  --xy-connectionline-stroke-default: var(--accent);
+  --xy-connectionline-stroke-width-default: 2;
+  --xy-edge-label-background-color-default: var(--surface);
+  --xy-edge-label-color-default: var(--text);
+}
+
+.studio-canvas .react-flow__node {
+  /* La carte dessine son propre anneau de sélection. */
+  box-shadow: none !important;
+}
+
+.studio-canvas .react-flow__node:focus-visible {
+  outline: none;
+}
+.studio-canvas .react-flow__node:focus-visible > div {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+/* Carte sélectionnée : halo cyan, transition courte pour suivre la sélection. */
+.studio-node {
+  transition: border-color 0.14s var(--ease), box-shadow 0.18s var(--ease), opacity 0.18s var(--ease);
+}
+.studio-node.is-selected {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px rgba(34, 211, 238, 0.16), 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.studio-node.has-error:not(.is-selected) {
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.55), 0 0 0 4px rgba(248, 113, 113, 0.12);
+}
+.studio-node.has-warning:not(.is-selected) {
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45);
+}
+
+/* Liens rattachés à la sélection : plus visibles dans un graphe dense. */
+.studio-edge-path {
+  transition: stroke 0.14s var(--ease), stroke-width 0.14s var(--ease), opacity 0.18s var(--ease);
+}
+
+.studio-canvas .react-flow__edge:focus-visible .studio-edge-path {
+  stroke: var(--accent) !important;
+  stroke-width: 3px !important;
+}
+
+.studio-canvas .react-flow__minimap {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.studio-handle.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: #5b677c;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px #6b7689;
+  transition: box-shadow 0.12s var(--ease);
+}
+
+.studio-handle.react-flow__handle:hover {
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.25);
+}
+
+/* Une cible plus large que le point visible. */
+.studio-handle.react-flow__handle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+}
+
+.studio-handle-out.react-flow__handle {
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.studio-handle-yes.react-flow__handle {
+  background: var(--ok);
+  box-shadow: 0 0 0 1px var(--ok);
+}
+
+.studio-handle-no.react-flow__handle {
+  background: #fb7185;
+  box-shadow: 0 0 0 1px #fb7185;
+}
+
+.studio-handle.react-flow__handle.connectingto.valid {
+  background: var(--accent);
+  outline: 3px solid rgba(34, 211, 238, 0.35);
+}
+
+.studio-handle.react-flow__handle.connectingto:not(.valid) {
+  background: var(--danger);
+  outline: 3px solid rgba(248, 113, 113, 0.35);
+}
+
+/* Mouvement : ouverture de panneau, confirmation, menus. Courts, et désactivés si l’utilisateur le demande. */
+@keyframes studio-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes studio-drawer-left {
+  from { transform: translateX(-24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes studio-drawer-right {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes studio-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-pop { animation: studio-pop 0.18s var(--ease) both; }
+.animate-fade { animation: studio-fade 0.18s ease both; }
+.animate-drawer-left { animation: studio-drawer-left 0.2s var(--ease) both; }
+.animate-drawer-right { animation: studio-drawer-right 0.2s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Barres de défilement discrètes sur fond sombre. */
+* {
+  scrollbar-color: #344052 transparent;
+  scrollbar-width: thin;
+}

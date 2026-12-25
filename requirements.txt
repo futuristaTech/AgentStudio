@@ -1,0 +1,8 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1
+PyYAML>=6,<7
+argon2-cffi>=23,<26
+Authlib>=1.6,<2
+itsdangerous>=2.2,<3
+cryptography==51.0.1

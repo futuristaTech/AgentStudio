@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Configure Hermes agents and coordinate work across projects.">
+  <title>Agent Studio · Workspace</title>
+  <link rel="stylesheet" href="/assets/style.css"><script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside id="sidebar">
+    <a class="brand" href="#projects"><span class="brand-mark">a<span>•</span></span><span>Agent Studio<small>HERMES WORKSPACE</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav aria-label="Main navigation" id="nav"></nav>
+    <div class="sidebar-bottom"><span class="signal"></span><span>Persistent orchestration<small>Your projects, your infrastructure</small></span></div>
+  </aside>
+  <div class="shell">
+    <header><span id="breadcrumb">Workspace / Projects</span><div class="header-right"><select id="language" aria-label="Language" autocomplete="off"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option></select><span class="version">Hermes 0.21.5</span><button class="icon-btn" data-action="refresh" aria-label="Refresh">↻</button><button class="avatar" data-action="logout" title="Sign out">AS</button></div></header>
+    <main id="content" tabindex="-1"><p class="loading">Loading your workspace…</p></main>
+    <footer>AGENT STUDIO <span>Private infrastructure · Data stored locally</span></footer>
+  </div>
+  <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" data-action="close-modal" aria-label="Close">×</button></div><div id="modal-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
